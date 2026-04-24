@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Get an instant estimated quote for Streamline Logistics storage & fulfilment services.">
+<title>Streamline Logistics — Instant Quote</title>
+<style>
+  * { box-sizing: border-box; }
+  :root {
+    --accent: #0f3a66;
+    --accent-light: #2563a8;
+    --bg: #f7f8fb;
+    --card: #ffffff;
+    --border: #e4e6eb;
+    --text: #1a1f2a;
+    --muted: #6b7280;
+    --success: #10b981;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    line-height: 1.5;
+  }
+  header.hero {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+    color: white;
+    padding: 50px 20px 60px;
+    text-align: center;
+  }
+  header.hero h1 {
+    font-size: 32px;
+    margin: 0 0 8px;
+    font-weight: 700;
+  }
+  header.hero .tag {
+    font-size: 16px;
+    opacity: 0.9;
+    max-width: 580px;
+    margin: 0 auto;
+  }
+  .wrap {
+    max-width: 880px;
+    margin: -30px auto 60px;
+    padding: 0 20px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  h2 {
+    font-size: 18px;
+    margin: 0 0 4px;
+    color: var(--accent);
+  }
+  .section-tag {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 18px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 18px;
+  }
+  .grid.three { grid-template-columns: 1fr 1fr 1fr; }
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: #334;
+    margin-bottom: 6px;
+  }
+  .field .hint {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .field input, .field select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d3d5db;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    background: white;
+  }
+  .field input:focus, .field select:focus {
+    outline: none;
+    border-color: var(--accent-light);
+    box-shadow: 0 0 0 3px rgba(37,99,168,0.15);
+  }
+  .storage-row {
+    display: grid;
+    grid-template-columns: 1fr 90px;
+    gap: 12px;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f1f4;
+  }
+  .storage-row:last-child { border-bottom: none; }
+  .storage-row .name { font-size: 14px; }
+  .storage-row .spec { font-size: 12px; color: var(--muted); display: block; margin-top: 2px; }
+  .storage-row input {
+    padding: 8px 10px;
+    font-size: 14px;
+    border: 1px solid #d3d5db;
+    border-radius: 6px;
+    text-align: center;
+  }
+  .checkbox-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+  .chip-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border: 1px solid #d3d5db;
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+    background: white;
+    transition: all 0.15s;
+  }
+  .chip-check:hover { border-color: var(--accent-light); }
+  .chip-check input { margin: 0; }
+  .chip-check:has(input:checked) {
+    background: #eaf2fb;
+    border-color: var(--accent-light);
+    color: var(--accent);
+    font-weight: 500;
+  }
+  button.cta {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.15s;
+  }
+  button.cta:hover { background: #0a2a4f; }
+  .results {
+    background: white;
+    border: 2px solid var(--accent);
+    border-radius: 12px;
+    padding: 28px;
+    margin-top: 28px;
+    display: none;
+  }
+  .results.show { display: block; }
+  .results h2 { margin-bottom: 20px; }
+  .line {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f1f4;
+    font-size: 14px;
+  }
+  .line.group-head {
+    font-weight: 600;
+    color: var(--accent);
+    font-size: 15px;
+    background: #f9fbfd;
+    margin: 12px -12px 0;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: none;
+  }
+  .line.sub { padding-left: 14px; color: #334; }
+  .line .qty { color: var(--muted); font-size: 13px; margin-left: 8px; }
+  .line.total {
+    font-weight: 700;
+    font-size: 20px;
+    border-top: 2px solid var(--accent);
+    border-bottom: none;
+    padding-top: 16px;
+    margin-top: 16px;
+    color: var(--accent);
+  }
+  .notes {
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 13px;
+    color: #7c2d12;
+    margin-top: 18px;
+  }
+  .notes strong { color: #431407; }
+  .cta-footer {
+    background: var(--accent);
+    color: white;
+    border-radius: 10px;
+    padding: 22px 20px;
+    margin-top: 20px;
+    text-align: center;
+  }
+  .cta-footer h3 { margin: 0 0 6px; font-size: 18px; }
+  .cta-footer p { margin: 0 0 14px; opacity: 0.9; font-size: 14px; }
+  .cta-footer a {
+    display: inline-block;
+    background: white;
+    color: var(--accent);
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 14px;
+  }
+  .cta-footer a + a { margin-left: 8px; }
+  footer.page-footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 28px 20px;
+  }
+  @media (max-width: 640px) {
+    .grid, .grid.three { grid-template-columns: 1fr; }
+    header.hero h1 { font-size: 24px; }
+    .card { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>Storage & Fulfilment — Instant Quote</h1>
+  <p class="tag">Tell us about your storage and order volume. We'll give you an estimated monthly cost in seconds.</p>
+</header>
+
+<div class="wrap">
+
+  <div class="card">
+    <h2>1. Storage Needs</h2>
+    <p class="section-tag">How many of each do you need? Set to 0 if not required.</p>
+    <div class="storage-row">
+      <div><div class="name">EU Pallet <span class="spec">L 120 × W 80 × H 175 cm, up to 6 SKUs</span></div></div>
+      <input id="euQty" type="number" min="0" step="1" value="0">
+    </div>
+    <div class="storage-row">
+      <div><div class="name">AU Pallet <span class="spec">L 116 × W 116 × H 175 cm, up to 6 SKUs</span></div></div>
+      <input id="auQty" type="number" min="0" step="1" value="0">
+    </div>
+    <div class="storage-row">
+      <div><div class="name">US Pallet <span class="spec">L 122 × W 102 × H 175 cm, up to 6 SKUs</span></div></div>
+      <input id="usQty" type="number" min="0" step="1" value="0">
+    </div>
+    <div class="storage-row">
+      <div><div class="name">Shelf <span class="spec">L 150 × W 60 × H 50 cm, up to 8 SKUs</span></div></div>
+      <input id="shelfQty" type="number" min="0" step="1" value="1">
+    </div>
+    <div class="storage-row">
+      <div><div class="name">Full-Height Rack <span class="spec">L 150 × W 60 × H 180 cm, up to 32 SKUs</span></div></div>
+      <input id="rackQty" type="number" min="0" step="1" value="0">
+    </div>
+    <div class="storage-row">
+      <div><div class="name">Cage <span class="spec">L 120 × W 80 × H 175 cm, non-stock items</span></div></div>
+      <input id="cageQty" type="number" min="0" step="1" value="0">
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. SKU & Inbound Volume</h2>
+    <p class="section-tag">How many unique products and how often will you restock?</p>
+    <div class="grid">
+      <div class="field">
+        <label>Total unique SKUs</label>
+        <span class="hint">Your product count. Storage types include a base SKU allowance; extra SKUs are charged per month.</span>
+        <input id="totalSkus" type="number" min="0" step="1" value="10">
+      </div>
+      <div class="field">
+        <label>Estimated SKUs inbounded per month</label>
+        <span class="hint">How many SKUs you'll ship in each month for restocking.</span>
+        <input id="inboundSkus" type="number" min="0" step="1" value="10">
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3. Monthly Order Volume</h2>
+    <p class="section-tag">Roughly how many orders do you expect to ship each month?</p>
+    <div class="grid three">
+      <div class="field">
+        <label>B2C orders (online marketplaces)</label>
+        <input id="b2cOrders" type="number" min="0" step="1" value="200">
+      </div>
+      <div class="field">
+        <label>B2B orders (commercial addresses)</label>
+        <input id="b2bOrders" type="number" min="0" step="1" value="20">
+      </div>
+      <div class="field">
+        <label>Redmart orders (if applicable)</label>
+        <input id="rmOrders" type="number" min="0" step="1" value="0">
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>4. Returns</h2>
+    <p class="section-tag">Estimated returns per month (leave 0 if unknown).</p>
+    <div class="grid">
+      <div class="field">
+        <label>Returns expected per month</label>
+        <input id="returns" type="number" min="0" step="1" value="0">
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>5. Marketplace Listings <span style="font-weight:400; color:var(--muted); font-size:13px;">(optional)</span></h2>
+    <p class="section-tag">Tick any marketplaces you'd like Streamline to list your products on. Sales margin is charged on each sale made through that channel.</p>
+    <div class="checkbox-list">
+      <label class="chip-check"><input type="checkbox" id="mkStreamline" checked> Streamline Warehouse Shop (20%)</label>
+      <label class="chip-check"><input type="checkbox" id="mkRedmart"> Redmart (41% + $0.30/item)</label>
+      <label class="chip-check"><input type="checkbox" id="mkGrabmart"> Grabmart (45%)</label>
+      <label class="chip-check"><input type="checkbox" id="mkShopee"> Shopee (45%)</label>
+    </div>
+  </div>
+
+  <button class="cta" id="calcBtn">Calculate My Estimate</button>
+
+  <div class="results" id="results">
+    <h2>Your Estimated Monthly Cost</h2>
+    <div id="breakdown"></div>
+
+    <div class="notes">
+      <strong>Please note:</strong> This is an estimate based on the information you provided. Delivery charges (B2C / B2B in-house delivery or 3rd-party last-mile) are billed per delivery and are not included above. A one-month security deposit is required on signing. All fees are subject to prevailing GST. A formal proposal will confirm exact terms.
+    </div>
+
+    <div class="cta-footer">
+      <h3>Ready to move forward?</h3>
+      <p>Get in touch for a formal proposal tailored to your exact needs.</p>
+      <a href="mailto:info@streamline.sg?subject=Quote%20Request">Email Us</a>
+      <a href="WhatsApp:+6580206310">WhatsApp +65 8020 6310</a>
+    </div>
+  </div>
+</div>
+
+<footer class="page-footer">
+  &copy; Streamline Logistics Pte Ltd. Estimates are indicative only and subject to a formal proposal.
+</footer>
+
+<script>
+// Pricing configuration — edit these to change rates (all values from master template)
+const RATES = {
+  storage: {
+    eu:    { name: "EU Pallet",        price: 110, skuAllowance: 6 },
+    au:    { name: "AU Pallet",        price: 132, skuAllowance: 6 },
+    us:    { name: "US Pallet",        price: 132, skuAllowance: 6 },
+    shelf: { name: "Shelf",            price: 120, skuAllowance: 8 },
+    rack:  { name: "Full-Height Rack", price: 480, skuAllowance: 32 },
+    cage:  { name: "Cage",             price: 100, skuAllowance: 0 },
+  },
+  additionalSku: 10,     // per extra SKU per month
+  inboundPerSku: 2,      // per SKU per inbound
+  orders: { b2c: 2.00, b2b: 5.00, redmart: 0.50 },
+  returnsHandling: 2,    // per return
+  systems: {
+    portal: 20,
+    report: 10,
+    marketplaceConnection: 8,
+  },
+  minimumMonthly: 200,   // minimum charge floor
+};
+
+function fmt(n) {
+  return "$" + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
+function num(id) {
+  const v = parseFloat(document.getElementById(id).value);
+  return isNaN(v) ? 0 : v;
+}
+
+function calculate() {
+  const lines = [];
+  let monthly = 0;
+
+  // Storage
+  const storageInputs = {
+    eu: num("euQty"), au: num("auQty"), us: num("usQty"),
+    shelf: num("shelfQty"), rack: num("rackQty"), cage: num("cageQty"),
+  };
+  let storageTotal = 0;
+  let skuAllowance = 0;
+  const storageLines = [];
+  for (const [key, qty] of Object.entries(storageInputs)) {
+    if (qty > 0) {
+      const r = RATES.storage[key];
+      const subtotal = qty * r.price;
+      storageTotal += subtotal;
+      skuAllowance += qty * r.skuAllowance;
+      storageLines.push({ label: qty + "× " + r.name, rate: r.price, subtotal });
+    }
+  }
+
+  if (storageLines.length === 0) {
+    alert("Please enter at least one storage unit.");
+    return;
+  }
+
+  lines.push({ type: "head", text: "Storage" });
+  for (const l of storageLines) {
+    lines.push({ type: "sub", label: l.label, qty: "@ " + fmt(l.rate) + "/mo", amount: l.subtotal });
+  }
+  monthly += storageTotal;
+
+  // Additional SKUs
+  const totalSkus = num("totalSkus");
+  const extraSkus = Math.max(0, totalSkus - skuAllowance);
+  if (extraSkus > 0) {
+    const extraCost = extraSkus * RATES.additionalSku;
+    lines.push({ type: "sub", label: "Additional SKUs", qty: extraSkus + " × " + fmt(RATES.additionalSku), amount: extraCost });
+    monthly += extraCost;
+  }
+
+  // Inbound
+  const inboundSkus = num("inboundSkus");
+  if (inboundSkus > 0) {
+    const inboundCost = inboundSkus * RATES.inboundPerSku;
+    lines.push({ type: "head", text: "Inbound Handling" });
+    lines.push({ type: "sub", label: "Inbound processing", qty: inboundSkus + " SKUs × " + fmt(RATES.inboundPerSku), amount: inboundCost });
+    monthly += inboundCost;
+  }
+
+  // Order processing
+  const b2cOrders = num("b2cOrders");
+  const b2bOrders = num("b2bOrders");
+  const rmOrders = num("rmOrders");
+  if (b2cOrders + b2bOrders + rmOrders > 0) {
+    lines.push({ type: "head", text: "Order Processing & Pick-Pack" });
+    if (b2cOrders > 0) {
+      const c = b2cOrders * RATES.orders.b2c;
+      lines.push({ type: "sub", label: "B2C orders (marketplaces)", qty: b2cOrders + " × " + fmt(RATES.orders.b2c), amount: c });
+      monthly += c;
+    }
+    if (b2bOrders > 0) {
+      const c = b2bOrders * RATES.orders.b2b;
+      lines.push({ type: "sub", label: "B2B orders", qty: b2bOrders + " × " + fmt(RATES.orders.b2b), amount: c });
+      monthly += c;
+    }
+    if (rmOrders > 0) {
+      const c = rmOrders * RATES.orders.redmart;
+      lines.push({ type: "sub", label: "Redmart RM SSPP orders", qty: rmOrders + " × " + fmt(RATES.orders.redmart), amount: c });
+      monthly += c;
+    }
+  }
+
+  // Returns
+  const returns = num("returns");
+  if (returns > 0) {
+    const r = returns * RATES.returnsHandling;
+    lines.push({ type: "head", text: "Returns" });
+    lines.push({ type: "sub", label: "Returns handling", qty: returns + " × " + fmt(RATES.returnsHandling), amount: r });
+    monthly += r;
+  }
+
+  // Systems & Reporting (mandatory)
+  lines.push({ type: "head", text: "Systems & Reporting (Mandatory)" });
+  lines.push({ type: "sub", label: "Portal access", qty: "", amount: RATES.systems.portal });
+  lines.push({ type: "sub", label: "Inventory & fulfilment report", qty: "", amount: RATES.systems.report });
+  monthly += RATES.systems.portal + RATES.systems.report;
+
+  // Marketplace connections (Streamline shop is free, others are paid connections)
+  const mk = {
+    redmart: document.getElementById("mkRedmart").checked,
+    grabmart: document.getElementById("mkGrabmart").checked,
+    shopee: document.getElementById("mkShopee").checked,
+  };
+  const connections = (mk.redmart ? 1 : 0) + (mk.grabmart ? 1 : 0) + (mk.shopee ? 1 : 0);
+  if (connections > 0) {
+    const c = connections * RATES.systems.marketplaceConnection;
+    lines.push({ type: "sub", label: "Marketplace connections", qty: connections + " × " + fmt(RATES.systems.marketplaceConnection), amount: c });
+    monthly += c;
+  }
+
+  // Apply minimum
+  let noteMinimum = null;
+  if (monthly < RATES.minimumMonthly) {
+    noteMinimum = "Minimum monthly charge of " + fmt(RATES.minimumMonthly) + " applies (based on your storage selection).";
+    monthly = RATES.minimumMonthly;
+  }
+
+  renderResults(lines, monthly, noteMinimum);
+}
+
+function renderResults(lines, total, noteMinimum) {
+  const container = document.getElementById("breakdown");
+  container.innerHTML = "";
+  for (const l of lines) {
+    const el = document.createElement("div");
+    if (l.type === "head") {
+      el.className = "line group-head";
+      el.textContent = l.text;
+    } else {
+      el.className = "line sub";
+      el.innerHTML = '<span>' + l.label + (l.qty ? ' <span class="qty">(' + l.qty + ')</span>' : '') + '</span><span>' + fmt(l.amount) + '</span>';
+    }
+    container.appendChild(el);
+  }
+  const totalEl = document.createElement("div");
+  totalEl.className = "line total";
+  totalEl.innerHTML = '<span>Estimated Monthly Total</span><span>' + fmt(total) + '</span>';
+  container.appendChild(totalEl);
+
+  if (noteMinimum) {
+    const note = document.createElement("div");
+    note.className = "line sub";
+    note.style.color = "#7c2d12";
+    note.style.fontStyle = "italic";
+    note.style.fontSize = "12px";
+    note.textContent = noteMinimum;
+    container.appendChild(note);
+  }
+
+  const results = document.getElementById("results");
+  results.classList.add("show");
+  results.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+document.getElementById("calcBtn").addEventListener("click", calculate);
+</script>
+</body>
+</html>
